@@ -94,3 +94,8 @@ export type WalletTransaction = Prisma.WalletTransactionModel
  * 
  */
 export type IdentityVerification = Prisma.IdentityVerificationModel
+/**
+ * Model DataPurchase
+ * 
+ */
+export type DataPurchase = Prisma.DataPurchaseModel

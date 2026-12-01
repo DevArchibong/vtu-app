@@ -240,6 +240,7 @@ export type SupplierProductWhereInput = {
   isAvailable?: Prisma.BoolFilter<"SupplierProduct"> | boolean
   createdAt?: Prisma.DateTimeFilter<"SupplierProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SupplierProduct"> | Date | string
+  dataPurchases?: Prisma.DataPurchaseListRelationFilter
   dataBundle?: Prisma.XOR<Prisma.DataBundleScalarRelationFilter, Prisma.DataBundleWhereInput>
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }
@@ -253,6 +254,7 @@ export type SupplierProductOrderByWithRelationInput = {
   isAvailable?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  dataPurchases?: Prisma.DataPurchaseOrderByRelationAggregateInput
   dataBundle?: Prisma.DataBundleOrderByWithRelationInput
   supplier?: Prisma.SupplierOrderByWithRelationInput
 }
@@ -271,6 +273,7 @@ export type SupplierProductWhereUniqueInput = Prisma.AtLeast<{
   isAvailable?: Prisma.BoolFilter<"SupplierProduct"> | boolean
   createdAt?: Prisma.DateTimeFilter<"SupplierProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SupplierProduct"> | Date | string
+  dataPurchases?: Prisma.DataPurchaseListRelationFilter
   dataBundle?: Prisma.XOR<Prisma.DataBundleScalarRelationFilter, Prisma.DataBundleWhereInput>
   supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }, "id" | "supplierId_supplierProductId" | "dataBundleId_supplierId">
@@ -312,6 +315,7 @@ export type SupplierProductCreateInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutSupplierProductInput
   dataBundle: Prisma.DataBundleCreateNestedOneWithoutSupplierProductsInput
   supplier: Prisma.SupplierCreateNestedOneWithoutProductsInput
 }
@@ -325,6 +329,7 @@ export type SupplierProductUncheckedCreateInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutSupplierProductInput
 }
 
 export type SupplierProductUpdateInput = {
@@ -334,6 +339,7 @@ export type SupplierProductUpdateInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutSupplierProductNestedInput
   dataBundle?: Prisma.DataBundleUpdateOneRequiredWithoutSupplierProductsNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutProductsNestedInput
 }
@@ -347,6 +353,7 @@ export type SupplierProductUncheckedUpdateInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutSupplierProductNestedInput
 }
 
 export type SupplierProductCreateManyInput = {
@@ -441,6 +448,11 @@ export type SupplierProductSumOrderByAggregateInput = {
   costPriceKobo?: Prisma.SortOrder
 }
 
+export type SupplierProductScalarRelationFilter = {
+  is?: Prisma.SupplierProductWhereInput
+  isNot?: Prisma.SupplierProductWhereInput
+}
+
 export type SupplierProductCreateNestedManyWithoutDataBundleInput = {
   create?: Prisma.XOR<Prisma.SupplierProductCreateWithoutDataBundleInput, Prisma.SupplierProductUncheckedCreateWithoutDataBundleInput> | Prisma.SupplierProductCreateWithoutDataBundleInput[] | Prisma.SupplierProductUncheckedCreateWithoutDataBundleInput[]
   connectOrCreate?: Prisma.SupplierProductCreateOrConnectWithoutDataBundleInput | Prisma.SupplierProductCreateOrConnectWithoutDataBundleInput[]
@@ -525,6 +537,20 @@ export type SupplierProductUncheckedUpdateManyWithoutSupplierNestedInput = {
   deleteMany?: Prisma.SupplierProductScalarWhereInput | Prisma.SupplierProductScalarWhereInput[]
 }
 
+export type SupplierProductCreateNestedOneWithoutDataPurchasesInput = {
+  create?: Prisma.XOR<Prisma.SupplierProductCreateWithoutDataPurchasesInput, Prisma.SupplierProductUncheckedCreateWithoutDataPurchasesInput>
+  connectOrCreate?: Prisma.SupplierProductCreateOrConnectWithoutDataPurchasesInput
+  connect?: Prisma.SupplierProductWhereUniqueInput
+}
+
+export type SupplierProductUpdateOneRequiredWithoutDataPurchasesNestedInput = {
+  create?: Prisma.XOR<Prisma.SupplierProductCreateWithoutDataPurchasesInput, Prisma.SupplierProductUncheckedCreateWithoutDataPurchasesInput>
+  connectOrCreate?: Prisma.SupplierProductCreateOrConnectWithoutDataPurchasesInput
+  upsert?: Prisma.SupplierProductUpsertWithoutDataPurchasesInput
+  connect?: Prisma.SupplierProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierProductUpdateToOneWithWhereWithoutDataPurchasesInput, Prisma.SupplierProductUpdateWithoutDataPurchasesInput>, Prisma.SupplierProductUncheckedUpdateWithoutDataPurchasesInput>
+}
+
 export type SupplierProductCreateWithoutDataBundleInput = {
   id?: string
   supplierProductId: string
@@ -532,6 +558,7 @@ export type SupplierProductCreateWithoutDataBundleInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutSupplierProductInput
   supplier: Prisma.SupplierCreateNestedOneWithoutProductsInput
 }
 
@@ -543,6 +570,7 @@ export type SupplierProductUncheckedCreateWithoutDataBundleInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutSupplierProductInput
 }
 
 export type SupplierProductCreateOrConnectWithoutDataBundleInput = {
@@ -592,6 +620,7 @@ export type SupplierProductCreateWithoutSupplierInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutSupplierProductInput
   dataBundle: Prisma.DataBundleCreateNestedOneWithoutSupplierProductsInput
 }
 
@@ -603,6 +632,7 @@ export type SupplierProductUncheckedCreateWithoutSupplierInput = {
   isAvailable?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutSupplierProductInput
 }
 
 export type SupplierProductCreateOrConnectWithoutSupplierInput = {
@@ -631,6 +661,66 @@ export type SupplierProductUpdateManyWithWhereWithoutSupplierInput = {
   data: Prisma.XOR<Prisma.SupplierProductUpdateManyMutationInput, Prisma.SupplierProductUncheckedUpdateManyWithoutSupplierInput>
 }
 
+export type SupplierProductCreateWithoutDataPurchasesInput = {
+  id?: string
+  supplierProductId: string
+  costPriceKobo: number
+  isAvailable?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  dataBundle: Prisma.DataBundleCreateNestedOneWithoutSupplierProductsInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutProductsInput
+}
+
+export type SupplierProductUncheckedCreateWithoutDataPurchasesInput = {
+  id?: string
+  dataBundleId: string
+  supplierId: string
+  supplierProductId: string
+  costPriceKobo: number
+  isAvailable?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SupplierProductCreateOrConnectWithoutDataPurchasesInput = {
+  where: Prisma.SupplierProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.SupplierProductCreateWithoutDataPurchasesInput, Prisma.SupplierProductUncheckedCreateWithoutDataPurchasesInput>
+}
+
+export type SupplierProductUpsertWithoutDataPurchasesInput = {
+  update: Prisma.XOR<Prisma.SupplierProductUpdateWithoutDataPurchasesInput, Prisma.SupplierProductUncheckedUpdateWithoutDataPurchasesInput>
+  create: Prisma.XOR<Prisma.SupplierProductCreateWithoutDataPurchasesInput, Prisma.SupplierProductUncheckedCreateWithoutDataPurchasesInput>
+  where?: Prisma.SupplierProductWhereInput
+}
+
+export type SupplierProductUpdateToOneWithWhereWithoutDataPurchasesInput = {
+  where?: Prisma.SupplierProductWhereInput
+  data: Prisma.XOR<Prisma.SupplierProductUpdateWithoutDataPurchasesInput, Prisma.SupplierProductUncheckedUpdateWithoutDataPurchasesInput>
+}
+
+export type SupplierProductUpdateWithoutDataPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierProductId?: Prisma.StringFieldUpdateOperationsInput | string
+  costPriceKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataBundle?: Prisma.DataBundleUpdateOneRequiredWithoutSupplierProductsNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutProductsNestedInput
+}
+
+export type SupplierProductUncheckedUpdateWithoutDataPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  dataBundleId?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierId?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierProductId?: Prisma.StringFieldUpdateOperationsInput | string
+  costPriceKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type SupplierProductCreateManyDataBundleInput = {
   id?: string
   supplierId: string
@@ -648,6 +738,7 @@ export type SupplierProductUpdateWithoutDataBundleInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutSupplierProductNestedInput
   supplier?: Prisma.SupplierUpdateOneRequiredWithoutProductsNestedInput
 }
 
@@ -659,6 +750,7 @@ export type SupplierProductUncheckedUpdateWithoutDataBundleInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutSupplierProductNestedInput
 }
 
 export type SupplierProductUncheckedUpdateManyWithoutDataBundleInput = {
@@ -688,6 +780,7 @@ export type SupplierProductUpdateWithoutSupplierInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutSupplierProductNestedInput
   dataBundle?: Prisma.DataBundleUpdateOneRequiredWithoutSupplierProductsNestedInput
 }
 
@@ -699,6 +792,7 @@ export type SupplierProductUncheckedUpdateWithoutSupplierInput = {
   isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutSupplierProductNestedInput
 }
 
 export type SupplierProductUncheckedUpdateManyWithoutSupplierInput = {
@@ -712,6 +806,35 @@ export type SupplierProductUncheckedUpdateManyWithoutSupplierInput = {
 }
 
 
+/**
+ * Count Type SupplierProductCountOutputType
+ */
+
+export type SupplierProductCountOutputType = {
+  dataPurchases: number
+}
+
+export type SupplierProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  dataPurchases?: boolean | SupplierProductCountOutputTypeCountDataPurchasesArgs
+}
+
+/**
+ * SupplierProductCountOutputType without action
+ */
+export type SupplierProductCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierProductCountOutputType
+   */
+  select?: Prisma.SupplierProductCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SupplierProductCountOutputType without action
+ */
+export type SupplierProductCountOutputTypeCountDataPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DataPurchaseWhereInput
+}
+
 
 export type SupplierProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -722,8 +845,10 @@ export type SupplierProductSelect<ExtArgs extends runtime.Types.Extensions.Inter
   isAvailable?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  dataPurchases?: boolean | Prisma.SupplierProduct$dataPurchasesArgs<ExtArgs>
   dataBundle?: boolean | Prisma.DataBundleDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.SupplierProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplierProduct"]>
 
 export type SupplierProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -765,8 +890,10 @@ export type SupplierProductSelectScalar = {
 
 export type SupplierProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "dataBundleId" | "supplierId" | "supplierProductId" | "costPriceKobo" | "isAvailable" | "createdAt" | "updatedAt", ExtArgs["result"]["supplierProduct"]>
 export type SupplierProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  dataPurchases?: boolean | Prisma.SupplierProduct$dataPurchasesArgs<ExtArgs>
   dataBundle?: boolean | Prisma.DataBundleDefaultArgs<ExtArgs>
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.SupplierProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SupplierProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   dataBundle?: boolean | Prisma.DataBundleDefaultArgs<ExtArgs>
@@ -780,6 +907,7 @@ export type SupplierProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type $SupplierProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SupplierProduct"
   objects: {
+    dataPurchases: Prisma.$DataPurchasePayload<ExtArgs>[]
     dataBundle: Prisma.$DataBundlePayload<ExtArgs>
     supplier: Prisma.$SupplierPayload<ExtArgs>
   }
@@ -1186,6 +1314,7 @@ readonly fields: SupplierProductFieldRefs;
  */
 export interface Prisma__SupplierProductClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  dataPurchases<T extends Prisma.SupplierProduct$dataPurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierProduct$dataPurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataPurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dataBundle<T extends Prisma.DataBundleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DataBundleDefaultArgs<ExtArgs>>): Prisma.Prisma__DataBundleClient<runtime.Types.Result.GetResult<Prisma.$DataBundlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1623,6 +1752,30 @@ export type SupplierProductDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many SupplierProducts to delete.
    */
   limit?: number
+}
+
+/**
+ * SupplierProduct.dataPurchases
+ */
+export type SupplierProduct$dataPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DataPurchase
+   */
+  select?: Prisma.DataPurchaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DataPurchase
+   */
+  omit?: Prisma.DataPurchaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DataPurchaseInclude<ExtArgs> | null
+  where?: Prisma.DataPurchaseWhereInput
+  orderBy?: Prisma.DataPurchaseOrderByWithRelationInput | Prisma.DataPurchaseOrderByWithRelationInput[]
+  cursor?: Prisma.DataPurchaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DataPurchaseScalarFieldEnum | Prisma.DataPurchaseScalarFieldEnum[]
 }
 
 /**

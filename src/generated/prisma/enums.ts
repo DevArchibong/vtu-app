@@ -44,6 +44,17 @@ export const WalletFundingStatus = {
 export type WalletFundingStatus = (typeof WalletFundingStatus)[keyof typeof WalletFundingStatus]
 
 
+export const DataPurchaseStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SUCCESSFUL: 'SUCCESSFUL',
+  REFUNDED: 'REFUNDED',
+  REVIEW_REQUIRED: 'REVIEW_REQUIRED'
+} as const
+
+export type DataPurchaseStatus = (typeof DataPurchaseStatus)[keyof typeof DataPurchaseStatus]
+
+
 export const IdentityType = {
   NIN: 'NIN',
   BVN: 'BVN'

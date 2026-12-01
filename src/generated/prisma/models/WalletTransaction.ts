@@ -48,6 +48,7 @@ export type WalletTransactionMinAggregateOutputType = {
   balanceBeforeKobo: number | null
   balanceAfterKobo: number | null
   description: string | null
+  dataPurchaseId: string | null
   createdAt: Date | null
 }
 
@@ -61,6 +62,7 @@ export type WalletTransactionMaxAggregateOutputType = {
   balanceBeforeKobo: number | null
   balanceAfterKobo: number | null
   description: string | null
+  dataPurchaseId: string | null
   createdAt: Date | null
 }
 
@@ -74,6 +76,7 @@ export type WalletTransactionCountAggregateOutputType = {
   balanceBeforeKobo: number
   balanceAfterKobo: number
   description: number
+  dataPurchaseId: number
   createdAt: number
   _all: number
 }
@@ -101,6 +104,7 @@ export type WalletTransactionMinAggregateInputType = {
   balanceBeforeKobo?: true
   balanceAfterKobo?: true
   description?: true
+  dataPurchaseId?: true
   createdAt?: true
 }
 
@@ -114,6 +118,7 @@ export type WalletTransactionMaxAggregateInputType = {
   balanceBeforeKobo?: true
   balanceAfterKobo?: true
   description?: true
+  dataPurchaseId?: true
   createdAt?: true
 }
 
@@ -127,6 +132,7 @@ export type WalletTransactionCountAggregateInputType = {
   balanceBeforeKobo?: true
   balanceAfterKobo?: true
   description?: true
+  dataPurchaseId?: true
   createdAt?: true
   _all?: true
 }
@@ -227,6 +233,7 @@ export type WalletTransactionGroupByOutputType = {
   balanceBeforeKobo: number
   balanceAfterKobo: number
   description: string
+  dataPurchaseId: string | null
   createdAt: Date
   _count: WalletTransactionCountAggregateOutputType | null
   _avg: WalletTransactionAvgAggregateOutputType | null
@@ -263,9 +270,11 @@ export type WalletTransactionWhereInput = {
   balanceBeforeKobo?: Prisma.IntFilter<"WalletTransaction"> | number
   balanceAfterKobo?: Prisma.IntFilter<"WalletTransaction"> | number
   description?: Prisma.StringFilter<"WalletTransaction"> | string
+  dataPurchaseId?: Prisma.StringNullableFilter<"WalletTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"WalletTransaction"> | Date | string
   wallet?: Prisma.XOR<Prisma.WalletScalarRelationFilter, Prisma.WalletWhereInput>
   funding?: Prisma.XOR<Prisma.WalletFundingNullableScalarRelationFilter, Prisma.WalletFundingWhereInput> | null
+  dataPurchase?: Prisma.XOR<Prisma.DataPurchaseNullableScalarRelationFilter, Prisma.DataPurchaseWhereInput> | null
 }
 
 export type WalletTransactionOrderByWithRelationInput = {
@@ -278,15 +287,18 @@ export type WalletTransactionOrderByWithRelationInput = {
   balanceBeforeKobo?: Prisma.SortOrder
   balanceAfterKobo?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  dataPurchaseId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   wallet?: Prisma.WalletOrderByWithRelationInput
   funding?: Prisma.WalletFundingOrderByWithRelationInput
+  dataPurchase?: Prisma.DataPurchaseOrderByWithRelationInput
 }
 
 export type WalletTransactionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   fundingId?: string
   reference?: string
+  dataPurchaseId_type?: Prisma.WalletTransactionDataPurchaseIdTypeCompoundUniqueInput
   AND?: Prisma.WalletTransactionWhereInput | Prisma.WalletTransactionWhereInput[]
   OR?: Prisma.WalletTransactionWhereInput[]
   NOT?: Prisma.WalletTransactionWhereInput | Prisma.WalletTransactionWhereInput[]
@@ -296,10 +308,12 @@ export type WalletTransactionWhereUniqueInput = Prisma.AtLeast<{
   balanceBeforeKobo?: Prisma.IntFilter<"WalletTransaction"> | number
   balanceAfterKobo?: Prisma.IntFilter<"WalletTransaction"> | number
   description?: Prisma.StringFilter<"WalletTransaction"> | string
+  dataPurchaseId?: Prisma.StringNullableFilter<"WalletTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"WalletTransaction"> | Date | string
   wallet?: Prisma.XOR<Prisma.WalletScalarRelationFilter, Prisma.WalletWhereInput>
   funding?: Prisma.XOR<Prisma.WalletFundingNullableScalarRelationFilter, Prisma.WalletFundingWhereInput> | null
-}, "id" | "fundingId" | "reference">
+  dataPurchase?: Prisma.XOR<Prisma.DataPurchaseNullableScalarRelationFilter, Prisma.DataPurchaseWhereInput> | null
+}, "id" | "fundingId" | "reference" | "dataPurchaseId_type">
 
 export type WalletTransactionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -311,6 +325,7 @@ export type WalletTransactionOrderByWithAggregationInput = {
   balanceBeforeKobo?: Prisma.SortOrder
   balanceAfterKobo?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  dataPurchaseId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.WalletTransactionCountOrderByAggregateInput
   _avg?: Prisma.WalletTransactionAvgOrderByAggregateInput
@@ -332,6 +347,7 @@ export type WalletTransactionScalarWhereWithAggregatesInput = {
   balanceBeforeKobo?: Prisma.IntWithAggregatesFilter<"WalletTransaction"> | number
   balanceAfterKobo?: Prisma.IntWithAggregatesFilter<"WalletTransaction"> | number
   description?: Prisma.StringWithAggregatesFilter<"WalletTransaction"> | string
+  dataPurchaseId?: Prisma.StringNullableWithAggregatesFilter<"WalletTransaction"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"WalletTransaction"> | Date | string
 }
 
@@ -346,6 +362,7 @@ export type WalletTransactionCreateInput = {
   createdAt?: Date | string
   wallet: Prisma.WalletCreateNestedOneWithoutTransactionsInput
   funding?: Prisma.WalletFundingCreateNestedOneWithoutWalletTransactionInput
+  dataPurchase?: Prisma.DataPurchaseCreateNestedOneWithoutWalletTransactionsInput
 }
 
 export type WalletTransactionUncheckedCreateInput = {
@@ -358,6 +375,7 @@ export type WalletTransactionUncheckedCreateInput = {
   balanceBeforeKobo: number
   balanceAfterKobo: number
   description: string
+  dataPurchaseId?: string | null
   createdAt?: Date | string
 }
 
@@ -372,6 +390,7 @@ export type WalletTransactionUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   wallet?: Prisma.WalletUpdateOneRequiredWithoutTransactionsNestedInput
   funding?: Prisma.WalletFundingUpdateOneWithoutWalletTransactionNestedInput
+  dataPurchase?: Prisma.DataPurchaseUpdateOneWithoutWalletTransactionsNestedInput
 }
 
 export type WalletTransactionUncheckedUpdateInput = {
@@ -384,6 +403,7 @@ export type WalletTransactionUncheckedUpdateInput = {
   balanceBeforeKobo?: Prisma.IntFieldUpdateOperationsInput | number
   balanceAfterKobo?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  dataPurchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -397,6 +417,7 @@ export type WalletTransactionCreateManyInput = {
   balanceBeforeKobo: number
   balanceAfterKobo: number
   description: string
+  dataPurchaseId?: string | null
   createdAt?: Date | string
 }
 
@@ -421,6 +442,7 @@ export type WalletTransactionUncheckedUpdateManyInput = {
   balanceBeforeKobo?: Prisma.IntFieldUpdateOperationsInput | number
   balanceAfterKobo?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  dataPurchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -439,6 +461,11 @@ export type WalletTransactionNullableScalarRelationFilter = {
   isNot?: Prisma.WalletTransactionWhereInput | null
 }
 
+export type WalletTransactionDataPurchaseIdTypeCompoundUniqueInput = {
+  dataPurchaseId: string
+  type: $Enums.WalletTransactionType
+}
+
 export type WalletTransactionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   walletId?: Prisma.SortOrder
@@ -449,6 +476,7 @@ export type WalletTransactionCountOrderByAggregateInput = {
   balanceBeforeKobo?: Prisma.SortOrder
   balanceAfterKobo?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  dataPurchaseId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -468,6 +496,7 @@ export type WalletTransactionMaxOrderByAggregateInput = {
   balanceBeforeKobo?: Prisma.SortOrder
   balanceAfterKobo?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  dataPurchaseId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -481,6 +510,7 @@ export type WalletTransactionMinOrderByAggregateInput = {
   balanceBeforeKobo?: Prisma.SortOrder
   balanceAfterKobo?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  dataPurchaseId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -568,6 +598,48 @@ export type EnumWalletTransactionTypeFieldUpdateOperationsInput = {
   set?: $Enums.WalletTransactionType
 }
 
+export type WalletTransactionCreateNestedManyWithoutDataPurchaseInput = {
+  create?: Prisma.XOR<Prisma.WalletTransactionCreateWithoutDataPurchaseInput, Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput> | Prisma.WalletTransactionCreateWithoutDataPurchaseInput[] | Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput[]
+  connectOrCreate?: Prisma.WalletTransactionCreateOrConnectWithoutDataPurchaseInput | Prisma.WalletTransactionCreateOrConnectWithoutDataPurchaseInput[]
+  createMany?: Prisma.WalletTransactionCreateManyDataPurchaseInputEnvelope
+  connect?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+}
+
+export type WalletTransactionUncheckedCreateNestedManyWithoutDataPurchaseInput = {
+  create?: Prisma.XOR<Prisma.WalletTransactionCreateWithoutDataPurchaseInput, Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput> | Prisma.WalletTransactionCreateWithoutDataPurchaseInput[] | Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput[]
+  connectOrCreate?: Prisma.WalletTransactionCreateOrConnectWithoutDataPurchaseInput | Prisma.WalletTransactionCreateOrConnectWithoutDataPurchaseInput[]
+  createMany?: Prisma.WalletTransactionCreateManyDataPurchaseInputEnvelope
+  connect?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+}
+
+export type WalletTransactionUpdateManyWithoutDataPurchaseNestedInput = {
+  create?: Prisma.XOR<Prisma.WalletTransactionCreateWithoutDataPurchaseInput, Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput> | Prisma.WalletTransactionCreateWithoutDataPurchaseInput[] | Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput[]
+  connectOrCreate?: Prisma.WalletTransactionCreateOrConnectWithoutDataPurchaseInput | Prisma.WalletTransactionCreateOrConnectWithoutDataPurchaseInput[]
+  upsert?: Prisma.WalletTransactionUpsertWithWhereUniqueWithoutDataPurchaseInput | Prisma.WalletTransactionUpsertWithWhereUniqueWithoutDataPurchaseInput[]
+  createMany?: Prisma.WalletTransactionCreateManyDataPurchaseInputEnvelope
+  set?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+  disconnect?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+  delete?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+  connect?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+  update?: Prisma.WalletTransactionUpdateWithWhereUniqueWithoutDataPurchaseInput | Prisma.WalletTransactionUpdateWithWhereUniqueWithoutDataPurchaseInput[]
+  updateMany?: Prisma.WalletTransactionUpdateManyWithWhereWithoutDataPurchaseInput | Prisma.WalletTransactionUpdateManyWithWhereWithoutDataPurchaseInput[]
+  deleteMany?: Prisma.WalletTransactionScalarWhereInput | Prisma.WalletTransactionScalarWhereInput[]
+}
+
+export type WalletTransactionUncheckedUpdateManyWithoutDataPurchaseNestedInput = {
+  create?: Prisma.XOR<Prisma.WalletTransactionCreateWithoutDataPurchaseInput, Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput> | Prisma.WalletTransactionCreateWithoutDataPurchaseInput[] | Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput[]
+  connectOrCreate?: Prisma.WalletTransactionCreateOrConnectWithoutDataPurchaseInput | Prisma.WalletTransactionCreateOrConnectWithoutDataPurchaseInput[]
+  upsert?: Prisma.WalletTransactionUpsertWithWhereUniqueWithoutDataPurchaseInput | Prisma.WalletTransactionUpsertWithWhereUniqueWithoutDataPurchaseInput[]
+  createMany?: Prisma.WalletTransactionCreateManyDataPurchaseInputEnvelope
+  set?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+  disconnect?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+  delete?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+  connect?: Prisma.WalletTransactionWhereUniqueInput | Prisma.WalletTransactionWhereUniqueInput[]
+  update?: Prisma.WalletTransactionUpdateWithWhereUniqueWithoutDataPurchaseInput | Prisma.WalletTransactionUpdateWithWhereUniqueWithoutDataPurchaseInput[]
+  updateMany?: Prisma.WalletTransactionUpdateManyWithWhereWithoutDataPurchaseInput | Prisma.WalletTransactionUpdateManyWithWhereWithoutDataPurchaseInput[]
+  deleteMany?: Prisma.WalletTransactionScalarWhereInput | Prisma.WalletTransactionScalarWhereInput[]
+}
+
 export type WalletTransactionCreateWithoutWalletInput = {
   id?: string
   reference: string
@@ -578,6 +650,7 @@ export type WalletTransactionCreateWithoutWalletInput = {
   description: string
   createdAt?: Date | string
   funding?: Prisma.WalletFundingCreateNestedOneWithoutWalletTransactionInput
+  dataPurchase?: Prisma.DataPurchaseCreateNestedOneWithoutWalletTransactionsInput
 }
 
 export type WalletTransactionUncheckedCreateWithoutWalletInput = {
@@ -589,6 +662,7 @@ export type WalletTransactionUncheckedCreateWithoutWalletInput = {
   balanceBeforeKobo: number
   balanceAfterKobo: number
   description: string
+  dataPurchaseId?: string | null
   createdAt?: Date | string
 }
 
@@ -631,6 +705,7 @@ export type WalletTransactionScalarWhereInput = {
   balanceBeforeKobo?: Prisma.IntFilter<"WalletTransaction"> | number
   balanceAfterKobo?: Prisma.IntFilter<"WalletTransaction"> | number
   description?: Prisma.StringFilter<"WalletTransaction"> | string
+  dataPurchaseId?: Prisma.StringNullableFilter<"WalletTransaction"> | string | null
   createdAt?: Prisma.DateTimeFilter<"WalletTransaction"> | Date | string
 }
 
@@ -644,6 +719,7 @@ export type WalletTransactionCreateWithoutFundingInput = {
   description: string
   createdAt?: Date | string
   wallet: Prisma.WalletCreateNestedOneWithoutTransactionsInput
+  dataPurchase?: Prisma.DataPurchaseCreateNestedOneWithoutWalletTransactionsInput
 }
 
 export type WalletTransactionUncheckedCreateWithoutFundingInput = {
@@ -655,6 +731,7 @@ export type WalletTransactionUncheckedCreateWithoutFundingInput = {
   balanceBeforeKobo: number
   balanceAfterKobo: number
   description: string
+  dataPurchaseId?: string | null
   createdAt?: Date | string
 }
 
@@ -684,6 +761,7 @@ export type WalletTransactionUpdateWithoutFundingInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   wallet?: Prisma.WalletUpdateOneRequiredWithoutTransactionsNestedInput
+  dataPurchase?: Prisma.DataPurchaseUpdateOneWithoutWalletTransactionsNestedInput
 }
 
 export type WalletTransactionUncheckedUpdateWithoutFundingInput = {
@@ -695,7 +773,60 @@ export type WalletTransactionUncheckedUpdateWithoutFundingInput = {
   balanceBeforeKobo?: Prisma.IntFieldUpdateOperationsInput | number
   balanceAfterKobo?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  dataPurchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type WalletTransactionCreateWithoutDataPurchaseInput = {
+  id?: string
+  reference: string
+  type: $Enums.WalletTransactionType
+  amountKobo: number
+  balanceBeforeKobo: number
+  balanceAfterKobo: number
+  description: string
+  createdAt?: Date | string
+  wallet: Prisma.WalletCreateNestedOneWithoutTransactionsInput
+  funding?: Prisma.WalletFundingCreateNestedOneWithoutWalletTransactionInput
+}
+
+export type WalletTransactionUncheckedCreateWithoutDataPurchaseInput = {
+  id?: string
+  walletId: string
+  fundingId?: string | null
+  reference: string
+  type: $Enums.WalletTransactionType
+  amountKobo: number
+  balanceBeforeKobo: number
+  balanceAfterKobo: number
+  description: string
+  createdAt?: Date | string
+}
+
+export type WalletTransactionCreateOrConnectWithoutDataPurchaseInput = {
+  where: Prisma.WalletTransactionWhereUniqueInput
+  create: Prisma.XOR<Prisma.WalletTransactionCreateWithoutDataPurchaseInput, Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput>
+}
+
+export type WalletTransactionCreateManyDataPurchaseInputEnvelope = {
+  data: Prisma.WalletTransactionCreateManyDataPurchaseInput | Prisma.WalletTransactionCreateManyDataPurchaseInput[]
+  skipDuplicates?: boolean
+}
+
+export type WalletTransactionUpsertWithWhereUniqueWithoutDataPurchaseInput = {
+  where: Prisma.WalletTransactionWhereUniqueInput
+  update: Prisma.XOR<Prisma.WalletTransactionUpdateWithoutDataPurchaseInput, Prisma.WalletTransactionUncheckedUpdateWithoutDataPurchaseInput>
+  create: Prisma.XOR<Prisma.WalletTransactionCreateWithoutDataPurchaseInput, Prisma.WalletTransactionUncheckedCreateWithoutDataPurchaseInput>
+}
+
+export type WalletTransactionUpdateWithWhereUniqueWithoutDataPurchaseInput = {
+  where: Prisma.WalletTransactionWhereUniqueInput
+  data: Prisma.XOR<Prisma.WalletTransactionUpdateWithoutDataPurchaseInput, Prisma.WalletTransactionUncheckedUpdateWithoutDataPurchaseInput>
+}
+
+export type WalletTransactionUpdateManyWithWhereWithoutDataPurchaseInput = {
+  where: Prisma.WalletTransactionScalarWhereInput
+  data: Prisma.XOR<Prisma.WalletTransactionUpdateManyMutationInput, Prisma.WalletTransactionUncheckedUpdateManyWithoutDataPurchaseInput>
 }
 
 export type WalletTransactionCreateManyWalletInput = {
@@ -707,6 +838,7 @@ export type WalletTransactionCreateManyWalletInput = {
   balanceBeforeKobo: number
   balanceAfterKobo: number
   description: string
+  dataPurchaseId?: string | null
   createdAt?: Date | string
 }
 
@@ -720,6 +852,7 @@ export type WalletTransactionUpdateWithoutWalletInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   funding?: Prisma.WalletFundingUpdateOneWithoutWalletTransactionNestedInput
+  dataPurchase?: Prisma.DataPurchaseUpdateOneWithoutWalletTransactionsNestedInput
 }
 
 export type WalletTransactionUncheckedUpdateWithoutWalletInput = {
@@ -731,11 +864,65 @@ export type WalletTransactionUncheckedUpdateWithoutWalletInput = {
   balanceBeforeKobo?: Prisma.IntFieldUpdateOperationsInput | number
   balanceAfterKobo?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  dataPurchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type WalletTransactionUncheckedUpdateManyWithoutWalletInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  fundingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+  amountKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceBeforeKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAfterKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  dataPurchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type WalletTransactionCreateManyDataPurchaseInput = {
+  id?: string
+  walletId: string
+  fundingId?: string | null
+  reference: string
+  type: $Enums.WalletTransactionType
+  amountKobo: number
+  balanceBeforeKobo: number
+  balanceAfterKobo: number
+  description: string
+  createdAt?: Date | string
+}
+
+export type WalletTransactionUpdateWithoutDataPurchaseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+  amountKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceBeforeKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAfterKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wallet?: Prisma.WalletUpdateOneRequiredWithoutTransactionsNestedInput
+  funding?: Prisma.WalletFundingUpdateOneWithoutWalletTransactionNestedInput
+}
+
+export type WalletTransactionUncheckedUpdateWithoutDataPurchaseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  walletId?: Prisma.StringFieldUpdateOperationsInput | string
+  fundingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
+  amountKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceBeforeKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAfterKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type WalletTransactionUncheckedUpdateManyWithoutDataPurchaseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  walletId?: Prisma.StringFieldUpdateOperationsInput | string
   fundingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumWalletTransactionTypeFieldUpdateOperationsInput | $Enums.WalletTransactionType
@@ -758,9 +945,11 @@ export type WalletTransactionSelect<ExtArgs extends runtime.Types.Extensions.Int
   balanceBeforeKobo?: boolean
   balanceAfterKobo?: boolean
   description?: boolean
+  dataPurchaseId?: boolean
   createdAt?: boolean
   wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
   funding?: boolean | Prisma.WalletTransaction$fundingArgs<ExtArgs>
+  dataPurchase?: boolean | Prisma.WalletTransaction$dataPurchaseArgs<ExtArgs>
 }, ExtArgs["result"]["walletTransaction"]>
 
 export type WalletTransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -773,9 +962,11 @@ export type WalletTransactionSelectCreateManyAndReturn<ExtArgs extends runtime.T
   balanceBeforeKobo?: boolean
   balanceAfterKobo?: boolean
   description?: boolean
+  dataPurchaseId?: boolean
   createdAt?: boolean
   wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
   funding?: boolean | Prisma.WalletTransaction$fundingArgs<ExtArgs>
+  dataPurchase?: boolean | Prisma.WalletTransaction$dataPurchaseArgs<ExtArgs>
 }, ExtArgs["result"]["walletTransaction"]>
 
 export type WalletTransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -788,9 +979,11 @@ export type WalletTransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   balanceBeforeKobo?: boolean
   balanceAfterKobo?: boolean
   description?: boolean
+  dataPurchaseId?: boolean
   createdAt?: boolean
   wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
   funding?: boolean | Prisma.WalletTransaction$fundingArgs<ExtArgs>
+  dataPurchase?: boolean | Prisma.WalletTransaction$dataPurchaseArgs<ExtArgs>
 }, ExtArgs["result"]["walletTransaction"]>
 
 export type WalletTransactionSelectScalar = {
@@ -803,21 +996,25 @@ export type WalletTransactionSelectScalar = {
   balanceBeforeKobo?: boolean
   balanceAfterKobo?: boolean
   description?: boolean
+  dataPurchaseId?: boolean
   createdAt?: boolean
 }
 
-export type WalletTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "walletId" | "fundingId" | "reference" | "type" | "amountKobo" | "balanceBeforeKobo" | "balanceAfterKobo" | "description" | "createdAt", ExtArgs["result"]["walletTransaction"]>
+export type WalletTransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "walletId" | "fundingId" | "reference" | "type" | "amountKobo" | "balanceBeforeKobo" | "balanceAfterKobo" | "description" | "dataPurchaseId" | "createdAt", ExtArgs["result"]["walletTransaction"]>
 export type WalletTransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
   funding?: boolean | Prisma.WalletTransaction$fundingArgs<ExtArgs>
+  dataPurchase?: boolean | Prisma.WalletTransaction$dataPurchaseArgs<ExtArgs>
 }
 export type WalletTransactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
   funding?: boolean | Prisma.WalletTransaction$fundingArgs<ExtArgs>
+  dataPurchase?: boolean | Prisma.WalletTransaction$dataPurchaseArgs<ExtArgs>
 }
 export type WalletTransactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   wallet?: boolean | Prisma.WalletDefaultArgs<ExtArgs>
   funding?: boolean | Prisma.WalletTransaction$fundingArgs<ExtArgs>
+  dataPurchase?: boolean | Prisma.WalletTransaction$dataPurchaseArgs<ExtArgs>
 }
 
 export type $WalletTransactionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -825,6 +1022,7 @@ export type $WalletTransactionPayload<ExtArgs extends runtime.Types.Extensions.I
   objects: {
     wallet: Prisma.$WalletPayload<ExtArgs>
     funding: Prisma.$WalletFundingPayload<ExtArgs> | null
+    dataPurchase: Prisma.$DataPurchasePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -836,6 +1034,7 @@ export type $WalletTransactionPayload<ExtArgs extends runtime.Types.Extensions.I
     balanceBeforeKobo: number
     balanceAfterKobo: number
     description: string
+    dataPurchaseId: string | null
     createdAt: Date
   }, ExtArgs["result"]["walletTransaction"]>
   composites: {}
@@ -1233,6 +1432,7 @@ export interface Prisma__WalletTransactionClient<T, Null = never, ExtArgs extend
   readonly [Symbol.toStringTag]: "PrismaPromise"
   wallet<T extends Prisma.WalletDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WalletDefaultArgs<ExtArgs>>): Prisma.Prisma__WalletClient<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   funding<T extends Prisma.WalletTransaction$fundingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WalletTransaction$fundingArgs<ExtArgs>>): Prisma.Prisma__WalletFundingClient<runtime.Types.Result.GetResult<Prisma.$WalletFundingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  dataPurchase<T extends Prisma.WalletTransaction$dataPurchaseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WalletTransaction$dataPurchaseArgs<ExtArgs>>): Prisma.Prisma__DataPurchaseClient<runtime.Types.Result.GetResult<Prisma.$DataPurchasePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1271,6 +1471,7 @@ export interface WalletTransactionFieldRefs {
   readonly balanceBeforeKobo: Prisma.FieldRef<"WalletTransaction", 'Int'>
   readonly balanceAfterKobo: Prisma.FieldRef<"WalletTransaction", 'Int'>
   readonly description: Prisma.FieldRef<"WalletTransaction", 'String'>
+  readonly dataPurchaseId: Prisma.FieldRef<"WalletTransaction", 'String'>
   readonly createdAt: Prisma.FieldRef<"WalletTransaction", 'DateTime'>
 }
     
@@ -1689,6 +1890,25 @@ export type WalletTransaction$fundingArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.WalletFundingInclude<ExtArgs> | null
   where?: Prisma.WalletFundingWhereInput
+}
+
+/**
+ * WalletTransaction.dataPurchase
+ */
+export type WalletTransaction$dataPurchaseArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DataPurchase
+   */
+  select?: Prisma.DataPurchaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DataPurchase
+   */
+  omit?: Prisma.DataPurchaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DataPurchaseInclude<ExtArgs> | null
+  where?: Prisma.DataPurchaseWhereInput
 }
 
 /**

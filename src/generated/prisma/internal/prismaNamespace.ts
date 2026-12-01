@@ -407,7 +407,8 @@ export const ModelName = {
   VirtualAccount: 'VirtualAccount',
   WalletFunding: 'WalletFunding',
   WalletTransaction: 'WalletTransaction',
-  IdentityVerification: 'IdentityVerification'
+  IdentityVerification: 'IdentityVerification',
+  DataPurchase: 'DataPurchase'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "phoneVerification" | "network" | "dataBundle" | "supplier" | "supplierProduct" | "wallet" | "virtualAccount" | "walletFunding" | "walletTransaction" | "identityVerification"
+    modelProps: "user" | "phoneVerification" | "network" | "dataBundle" | "supplier" | "supplierProduct" | "wallet" | "virtualAccount" | "walletFunding" | "walletTransaction" | "identityVerification" | "dataPurchase"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1241,6 +1242,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DataPurchase: {
+      payload: Prisma.$DataPurchasePayload<ExtArgs>
+      fields: Prisma.DataPurchaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DataPurchaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DataPurchaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>
+        }
+        findFirst: {
+          args: Prisma.DataPurchaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DataPurchaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>
+        }
+        findMany: {
+          args: Prisma.DataPurchaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>[]
+        }
+        create: {
+          args: Prisma.DataPurchaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>
+        }
+        createMany: {
+          args: Prisma.DataPurchaseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DataPurchaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>[]
+        }
+        delete: {
+          args: Prisma.DataPurchaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>
+        }
+        update: {
+          args: Prisma.DataPurchaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>
+        }
+        deleteMany: {
+          args: Prisma.DataPurchaseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DataPurchaseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DataPurchaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>[]
+        }
+        upsert: {
+          args: Prisma.DataPurchaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DataPurchasePayload>
+        }
+        aggregate: {
+          args: Prisma.DataPurchaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDataPurchase>
+        }
+        groupBy: {
+          args: Prisma.DataPurchaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DataPurchaseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DataPurchaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DataPurchaseCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1419,6 +1494,7 @@ export const WalletTransactionScalarFieldEnum = {
   balanceBeforeKobo: 'balanceBeforeKobo',
   balanceAfterKobo: 'balanceAfterKobo',
   description: 'description',
+  dataPurchaseId: 'dataPurchaseId',
   createdAt: 'createdAt'
 } as const
 
@@ -1444,6 +1520,35 @@ export const IdentityVerificationScalarFieldEnum = {
 } as const
 
 export type IdentityVerificationScalarFieldEnum = (typeof IdentityVerificationScalarFieldEnum)[keyof typeof IdentityVerificationScalarFieldEnum]
+
+
+export const DataPurchaseScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  walletId: 'walletId',
+  dataBundleId: 'dataBundleId',
+  supplierProductId: 'supplierProductId',
+  reference: 'reference',
+  idempotencyKey: 'idempotencyKey',
+  phoneNumber: 'phoneNumber',
+  amountKobo: 'amountKobo',
+  supplierCostKobo: 'supplierCostKobo',
+  networkCode: 'networkCode',
+  networkName: 'networkName',
+  bundleName: 'bundleName',
+  dataAmountMb: 'dataAmountMb',
+  validityDays: 'validityDays',
+  dataType: 'dataType',
+  supplierCode: 'supplierCode',
+  supplierReference: 'supplierReference',
+  status: 'status',
+  failureCode: 'failureCode',
+  failureMessage: 'failureMessage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DataPurchaseScalarFieldEnum = (typeof DataPurchaseScalarFieldEnum)[keyof typeof DataPurchaseScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1638,6 +1743,20 @@ export type ListEnumIdentityVerificationStatusFieldRefInput<$PrismaModel> = Fiel
 
 
 /**
+ * Reference to a field of type 'DataPurchaseStatus'
+ */
+export type EnumDataPurchaseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DataPurchaseStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'DataPurchaseStatus[]'
+ */
+export type ListEnumDataPurchaseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DataPurchaseStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1812,6 +1931,7 @@ export type GlobalOmitConfig = {
   walletFunding?: Prisma.WalletFundingOmit
   walletTransaction?: Prisma.WalletTransactionOmit
   identityVerification?: Prisma.IdentityVerificationOmit
+  dataPurchase?: Prisma.DataPurchaseOmit
 }
 
 /* Types for Logging */

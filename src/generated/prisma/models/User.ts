@@ -214,6 +214,7 @@ export type UserWhereInput = {
   phoneVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  dataPurchases?: Prisma.DataPurchaseListRelationFilter
   wallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
   phoneVerifications?: Prisma.PhoneVerificationListRelationFilter
   identityVerifications?: Prisma.IdentityVerificationListRelationFilter
@@ -229,6 +230,7 @@ export type UserOrderByWithRelationInput = {
   phoneVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  dataPurchases?: Prisma.DataPurchaseOrderByRelationAggregateInput
   wallet?: Prisma.WalletOrderByWithRelationInput
   phoneVerifications?: Prisma.PhoneVerificationOrderByRelationAggregateInput
   identityVerifications?: Prisma.IdentityVerificationOrderByRelationAggregateInput
@@ -247,6 +249,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   phoneVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  dataPurchases?: Prisma.DataPurchaseListRelationFilter
   wallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
   phoneVerifications?: Prisma.PhoneVerificationListRelationFilter
   identityVerifications?: Prisma.IdentityVerificationListRelationFilter
@@ -292,6 +295,7 @@ export type UserCreateInput = {
   phoneVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   phoneVerifications?: Prisma.PhoneVerificationCreateNestedManyWithoutUserInput
   identityVerifications?: Prisma.IdentityVerificationCreateNestedManyWithoutUserInput
@@ -307,6 +311,7 @@ export type UserUncheckedCreateInput = {
   phoneVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   phoneVerifications?: Prisma.PhoneVerificationUncheckedCreateNestedManyWithoutUserInput
   identityVerifications?: Prisma.IdentityVerificationUncheckedCreateNestedManyWithoutUserInput
@@ -322,6 +327,7 @@ export type UserUpdateInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   phoneVerifications?: Prisma.PhoneVerificationUpdateManyWithoutUserNestedInput
   identityVerifications?: Prisma.IdentityVerificationUpdateManyWithoutUserNestedInput
@@ -337,6 +343,7 @@ export type UserUncheckedUpdateInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   phoneVerifications?: Prisma.PhoneVerificationUncheckedUpdateManyWithoutUserNestedInput
   identityVerifications?: Prisma.IdentityVerificationUncheckedUpdateManyWithoutUserNestedInput
@@ -481,6 +488,20 @@ export type UserUpdateOneRequiredWithoutIdentityVerificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdentityVerificationsInput, Prisma.UserUpdateWithoutIdentityVerificationsInput>, Prisma.UserUncheckedUpdateWithoutIdentityVerificationsInput>
 }
 
+export type UserCreateNestedOneWithoutDataPurchasesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDataPurchasesInput, Prisma.UserUncheckedCreateWithoutDataPurchasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDataPurchasesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDataPurchasesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDataPurchasesInput, Prisma.UserUncheckedCreateWithoutDataPurchasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDataPurchasesInput
+  upsert?: Prisma.UserUpsertWithoutDataPurchasesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDataPurchasesInput, Prisma.UserUpdateWithoutDataPurchasesInput>, Prisma.UserUncheckedUpdateWithoutDataPurchasesInput>
+}
+
 export type UserCreateWithoutPhoneVerificationsInput = {
   id?: string
   fullName: string
@@ -491,6 +512,7 @@ export type UserCreateWithoutPhoneVerificationsInput = {
   phoneVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   identityVerifications?: Prisma.IdentityVerificationCreateNestedManyWithoutUserInput
 }
@@ -505,6 +527,7 @@ export type UserUncheckedCreateWithoutPhoneVerificationsInput = {
   phoneVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   identityVerifications?: Prisma.IdentityVerificationUncheckedCreateNestedManyWithoutUserInput
 }
@@ -535,6 +558,7 @@ export type UserUpdateWithoutPhoneVerificationsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   identityVerifications?: Prisma.IdentityVerificationUpdateManyWithoutUserNestedInput
 }
@@ -549,6 +573,7 @@ export type UserUncheckedUpdateWithoutPhoneVerificationsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   identityVerifications?: Prisma.IdentityVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -563,6 +588,7 @@ export type UserCreateWithoutWalletInput = {
   phoneVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutUserInput
   phoneVerifications?: Prisma.PhoneVerificationCreateNestedManyWithoutUserInput
   identityVerifications?: Prisma.IdentityVerificationCreateNestedManyWithoutUserInput
 }
@@ -577,6 +603,7 @@ export type UserUncheckedCreateWithoutWalletInput = {
   phoneVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutUserInput
   phoneVerifications?: Prisma.PhoneVerificationUncheckedCreateNestedManyWithoutUserInput
   identityVerifications?: Prisma.IdentityVerificationUncheckedCreateNestedManyWithoutUserInput
 }
@@ -607,6 +634,7 @@ export type UserUpdateWithoutWalletInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutUserNestedInput
   phoneVerifications?: Prisma.PhoneVerificationUpdateManyWithoutUserNestedInput
   identityVerifications?: Prisma.IdentityVerificationUpdateManyWithoutUserNestedInput
 }
@@ -621,6 +649,7 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutUserNestedInput
   phoneVerifications?: Prisma.PhoneVerificationUncheckedUpdateManyWithoutUserNestedInput
   identityVerifications?: Prisma.IdentityVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -635,6 +664,7 @@ export type UserCreateWithoutIdentityVerificationsInput = {
   phoneVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   phoneVerifications?: Prisma.PhoneVerificationCreateNestedManyWithoutUserInput
 }
@@ -649,6 +679,7 @@ export type UserUncheckedCreateWithoutIdentityVerificationsInput = {
   phoneVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   phoneVerifications?: Prisma.PhoneVerificationUncheckedCreateNestedManyWithoutUserInput
 }
@@ -679,6 +710,7 @@ export type UserUpdateWithoutIdentityVerificationsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   phoneVerifications?: Prisma.PhoneVerificationUpdateManyWithoutUserNestedInput
 }
@@ -693,8 +725,85 @@ export type UserUncheckedUpdateWithoutIdentityVerificationsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   phoneVerifications?: Prisma.PhoneVerificationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutDataPurchasesInput = {
+  id?: string
+  fullName: string
+  phoneNumber: string
+  email?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  phoneVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  phoneVerifications?: Prisma.PhoneVerificationCreateNestedManyWithoutUserInput
+  identityVerifications?: Prisma.IdentityVerificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutDataPurchasesInput = {
+  id?: string
+  fullName: string
+  phoneNumber: string
+  email?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  phoneVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  phoneVerifications?: Prisma.PhoneVerificationUncheckedCreateNestedManyWithoutUserInput
+  identityVerifications?: Prisma.IdentityVerificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutDataPurchasesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDataPurchasesInput, Prisma.UserUncheckedCreateWithoutDataPurchasesInput>
+}
+
+export type UserUpsertWithoutDataPurchasesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDataPurchasesInput, Prisma.UserUncheckedUpdateWithoutDataPurchasesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDataPurchasesInput, Prisma.UserUncheckedCreateWithoutDataPurchasesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDataPurchasesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDataPurchasesInput, Prisma.UserUncheckedUpdateWithoutDataPurchasesInput>
+}
+
+export type UserUpdateWithoutDataPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  phoneVerifications?: Prisma.PhoneVerificationUpdateManyWithoutUserNestedInput
+  identityVerifications?: Prisma.IdentityVerificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDataPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  phoneVerifications?: Prisma.PhoneVerificationUncheckedUpdateManyWithoutUserNestedInput
+  identityVerifications?: Prisma.IdentityVerificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -703,11 +812,13 @@ export type UserUncheckedUpdateWithoutIdentityVerificationsInput = {
  */
 
 export type UserCountOutputType = {
+  dataPurchases: number
   phoneVerifications: number
   identityVerifications: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  dataPurchases?: boolean | UserCountOutputTypeCountDataPurchasesArgs
   phoneVerifications?: boolean | UserCountOutputTypeCountPhoneVerificationsArgs
   identityVerifications?: boolean | UserCountOutputTypeCountIdentityVerificationsArgs
 }
@@ -720,6 +831,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDataPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DataPurchaseWhereInput
 }
 
 /**
@@ -747,6 +865,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   phoneVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  dataPurchases?: boolean | Prisma.User$dataPurchasesArgs<ExtArgs>
   wallet?: boolean | Prisma.User$walletArgs<ExtArgs>
   phoneVerifications?: boolean | Prisma.User$phoneVerificationsArgs<ExtArgs>
   identityVerifications?: boolean | Prisma.User$identityVerificationsArgs<ExtArgs>
@@ -791,6 +910,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "phoneNumber" | "email" | "passwordHash" | "role" | "phoneVerifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  dataPurchases?: boolean | Prisma.User$dataPurchasesArgs<ExtArgs>
   wallet?: boolean | Prisma.User$walletArgs<ExtArgs>
   phoneVerifications?: boolean | Prisma.User$phoneVerificationsArgs<ExtArgs>
   identityVerifications?: boolean | Prisma.User$identityVerificationsArgs<ExtArgs>
@@ -802,6 +922,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    dataPurchases: Prisma.$DataPurchasePayload<ExtArgs>[]
     wallet: Prisma.$WalletPayload<ExtArgs> | null
     phoneVerifications: Prisma.$PhoneVerificationPayload<ExtArgs>[]
     identityVerifications: Prisma.$IdentityVerificationPayload<ExtArgs>[]
@@ -1210,6 +1331,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  dataPurchases<T extends Prisma.User$dataPurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dataPurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataPurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   wallet<T extends Prisma.User$walletArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$walletArgs<ExtArgs>>): Prisma.Prisma__WalletClient<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   phoneVerifications<T extends Prisma.User$phoneVerificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$phoneVerificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PhoneVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   identityVerifications<T extends Prisma.User$identityVerificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$identityVerificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdentityVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1641,6 +1763,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.dataPurchases
+ */
+export type User$dataPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DataPurchase
+   */
+  select?: Prisma.DataPurchaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DataPurchase
+   */
+  omit?: Prisma.DataPurchaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DataPurchaseInclude<ExtArgs> | null
+  where?: Prisma.DataPurchaseWhereInput
+  orderBy?: Prisma.DataPurchaseOrderByWithRelationInput | Prisma.DataPurchaseOrderByWithRelationInput[]
+  cursor?: Prisma.DataPurchaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DataPurchaseScalarFieldEnum | Prisma.DataPurchaseScalarFieldEnum[]
 }
 
 /**

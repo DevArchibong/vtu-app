@@ -20,6 +20,7 @@ model User {
   phoneNumber           String                 @unique
   email                 String?                @unique
   passwordHash          String
+  dataPurchases         DataPurchase[]
   wallet                Wallet?
   role                  UserRole               @default(CUSTOMER)
   phoneVerifiedAt       DateTime?
@@ -59,6 +60,14 @@ enum WalletFundingStatus {
   PENDING
   CONFIRMED
   FAILED
+  REVIEW_REQUIRED
+}
+
+enum DataPurchaseStatus {
+  PENDING
+  PROCESSING
+  SUCCESSFUL
+  REFUNDED
   REVIEW_REQUIRED
 }
 
@@ -112,6 +121,7 @@ model DataBundle {
   isActive         Boolean           @default(true)
   network          Network           @relation(fields: [networkId], references: [id], onDelete: Restrict)
   supplierProducts SupplierProduct[]
+  dataPurchases    DataPurchase[]
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
 
@@ -130,16 +140,17 @@ model Supplier {
 }
 
 model SupplierProduct {
-  id                String     @id @default(cuid())
+  id                String         @id @default(cuid())
   dataBundleId      String
   supplierId        String
   supplierProductId String
   costPriceKobo     Int
-  isAvailable       Boolean    @default(true)
-  dataBundle        DataBundle @relation(fields: [dataBundleId], references: [id], onDelete: Restrict)
-  supplier          Supplier   @relation(fields: [supplierId], references: [id], onDelete: Restrict)
-  createdAt         DateTime   @default(now())
-  updatedAt         DateTime   @updatedAt
+  dataPurchases     DataPurchase[]
+  isAvailable       Boolean        @default(true)
+  dataBundle        DataBundle     @relation(fields: [dataBundleId], references: [id], onDelete: Restrict)
+  supplier          Supplier       @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
 
   @@unique([supplierId, supplierProductId])
   @@unique([dataBundleId, supplierId])
@@ -155,6 +166,7 @@ model Wallet {
   virtualAccounts VirtualAccount[]
   fundings        WalletFunding[]
   transactions    WalletTransaction[]
+  dataPurchases   DataPurchase[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -222,8 +234,11 @@ model WalletTransaction {
   wallet  Wallet         @relation(fields: [walletId], references: [id], onDelete: Restrict)
   funding WalletFunding? @relation(fields: [fundingId], references: [id], onDelete: Restrict)
 
-  createdAt DateTime @default(now())
+  dataPurchaseId String?
+  dataPurchase   DataPurchase? @relation(fields: [dataPurchaseId], references: [id], onDelete: Restrict)
+  createdAt      DateTime      @default(now())
 
+  @@unique([dataPurchaseId, type])
   @@index([walletId, createdAt])
 }
 
@@ -251,4 +266,60 @@ model IdentityVerification {
 
   @@index([userId, status])
   @@index([userId, identityType])
+}
+
+model DataPurchase {
+  id                String @id @default(cuid())
+  userId            String
+  walletId          String
+  dataBundleId      String
+  supplierProductId String
+
+  // Internal transaction identifiers
+  reference      String @unique
+  idempotencyKey String
+
+  // Customer details
+  phoneNumber String
+
+  // Price snapshots, stored in kobo
+  amountKobo       Int
+  supplierCostKobo Int
+
+  // Product snapshots: preserve the original purchase details
+  networkCode  String
+  networkName  String
+  bundleName   String
+  dataAmountMb Int
+  validityDays Int
+  dataType     DataType
+
+  // Supplier tracking
+  supplierCode      String
+  supplierReference String?
+
+  // Purchase processing
+  status         DataPurchaseStatus @default(PENDING)
+  failureCode    String?
+  failureMessage String?
+
+  // Relationships
+  user            User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  wallet          Wallet          @relation(fields: [walletId], references: [id], onDelete: Restrict)
+  dataBundle      DataBundle      @relation(fields: [dataBundleId], references: [id], onDelete: Restrict)
+  supplierProduct SupplierProduct @relation(fields: [supplierProductId], references: [id], onDelete: Restrict)
+
+  walletTransactions WalletTransaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Prevent the same customer request from creating another purchase
+  @@unique([userId, idempotencyKey])
+  // Prevent duplicate supplier references for the same supplier
+  @@unique([supplierCode, supplierReference])
+  @@index([userId, createdAt])
+  @@index([walletId, status])
+  @@index([status, createdAt])
+  @@index([supplierProductId])
 }

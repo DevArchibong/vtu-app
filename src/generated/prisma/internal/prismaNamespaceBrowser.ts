@@ -61,7 +61,8 @@ export const ModelName = {
   VirtualAccount: 'VirtualAccount',
   WalletFunding: 'WalletFunding',
   WalletTransaction: 'WalletTransaction',
-  IdentityVerification: 'IdentityVerification'
+  IdentityVerification: 'IdentityVerification',
+  DataPurchase: 'DataPurchase'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -219,6 +220,7 @@ export const WalletTransactionScalarFieldEnum = {
   balanceBeforeKobo: 'balanceBeforeKobo',
   balanceAfterKobo: 'balanceAfterKobo',
   description: 'description',
+  dataPurchaseId: 'dataPurchaseId',
   createdAt: 'createdAt'
 } as const
 
@@ -244,6 +246,35 @@ export const IdentityVerificationScalarFieldEnum = {
 } as const
 
 export type IdentityVerificationScalarFieldEnum = (typeof IdentityVerificationScalarFieldEnum)[keyof typeof IdentityVerificationScalarFieldEnum]
+
+
+export const DataPurchaseScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  walletId: 'walletId',
+  dataBundleId: 'dataBundleId',
+  supplierProductId: 'supplierProductId',
+  reference: 'reference',
+  idempotencyKey: 'idempotencyKey',
+  phoneNumber: 'phoneNumber',
+  amountKobo: 'amountKobo',
+  supplierCostKobo: 'supplierCostKobo',
+  networkCode: 'networkCode',
+  networkName: 'networkName',
+  bundleName: 'bundleName',
+  dataAmountMb: 'dataAmountMb',
+  validityDays: 'validityDays',
+  dataType: 'dataType',
+  supplierCode: 'supplierCode',
+  supplierReference: 'supplierReference',
+  status: 'status',
+  failureCode: 'failureCode',
+  failureMessage: 'failureMessage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DataPurchaseScalarFieldEnum = (typeof DataPurchaseScalarFieldEnum)[keyof typeof DataPurchaseScalarFieldEnum]
 
 
 export const SortOrder = {

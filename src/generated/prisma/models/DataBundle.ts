@@ -266,6 +266,7 @@ export type DataBundleWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"DataBundle"> | Date | string
   network?: Prisma.XOR<Prisma.NetworkScalarRelationFilter, Prisma.NetworkWhereInput>
   supplierProducts?: Prisma.SupplierProductListRelationFilter
+  dataPurchases?: Prisma.DataPurchaseListRelationFilter
 }
 
 export type DataBundleOrderByWithRelationInput = {
@@ -281,6 +282,7 @@ export type DataBundleOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   network?: Prisma.NetworkOrderByWithRelationInput
   supplierProducts?: Prisma.SupplierProductOrderByRelationAggregateInput
+  dataPurchases?: Prisma.DataPurchaseOrderByRelationAggregateInput
 }
 
 export type DataBundleWhereUniqueInput = Prisma.AtLeast<{
@@ -300,6 +302,7 @@ export type DataBundleWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"DataBundle"> | Date | string
   network?: Prisma.XOR<Prisma.NetworkScalarRelationFilter, Prisma.NetworkWhereInput>
   supplierProducts?: Prisma.SupplierProductListRelationFilter
+  dataPurchases?: Prisma.DataPurchaseListRelationFilter
 }, "id" | "networkId_dataType_name">
 
 export type DataBundleOrderByWithAggregationInput = {
@@ -348,6 +351,7 @@ export type DataBundleCreateInput = {
   updatedAt?: Date | string
   network: Prisma.NetworkCreateNestedOneWithoutBundlesInput
   supplierProducts?: Prisma.SupplierProductCreateNestedManyWithoutDataBundleInput
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutDataBundleInput
 }
 
 export type DataBundleUncheckedCreateInput = {
@@ -362,6 +366,7 @@ export type DataBundleUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   supplierProducts?: Prisma.SupplierProductUncheckedCreateNestedManyWithoutDataBundleInput
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutDataBundleInput
 }
 
 export type DataBundleUpdateInput = {
@@ -376,6 +381,7 @@ export type DataBundleUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   network?: Prisma.NetworkUpdateOneRequiredWithoutBundlesNestedInput
   supplierProducts?: Prisma.SupplierProductUpdateManyWithoutDataBundleNestedInput
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutDataBundleNestedInput
 }
 
 export type DataBundleUncheckedUpdateInput = {
@@ -390,6 +396,7 @@ export type DataBundleUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierProducts?: Prisma.SupplierProductUncheckedUpdateManyWithoutDataBundleNestedInput
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutDataBundleNestedInput
 }
 
 export type DataBundleCreateManyInput = {
@@ -562,6 +569,20 @@ export type DataBundleUpdateOneRequiredWithoutSupplierProductsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DataBundleUpdateToOneWithWhereWithoutSupplierProductsInput, Prisma.DataBundleUpdateWithoutSupplierProductsInput>, Prisma.DataBundleUncheckedUpdateWithoutSupplierProductsInput>
 }
 
+export type DataBundleCreateNestedOneWithoutDataPurchasesInput = {
+  create?: Prisma.XOR<Prisma.DataBundleCreateWithoutDataPurchasesInput, Prisma.DataBundleUncheckedCreateWithoutDataPurchasesInput>
+  connectOrCreate?: Prisma.DataBundleCreateOrConnectWithoutDataPurchasesInput
+  connect?: Prisma.DataBundleWhereUniqueInput
+}
+
+export type DataBundleUpdateOneRequiredWithoutDataPurchasesNestedInput = {
+  create?: Prisma.XOR<Prisma.DataBundleCreateWithoutDataPurchasesInput, Prisma.DataBundleUncheckedCreateWithoutDataPurchasesInput>
+  connectOrCreate?: Prisma.DataBundleCreateOrConnectWithoutDataPurchasesInput
+  upsert?: Prisma.DataBundleUpsertWithoutDataPurchasesInput
+  connect?: Prisma.DataBundleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DataBundleUpdateToOneWithWhereWithoutDataPurchasesInput, Prisma.DataBundleUpdateWithoutDataPurchasesInput>, Prisma.DataBundleUncheckedUpdateWithoutDataPurchasesInput>
+}
+
 export type DataBundleCreateWithoutNetworkInput = {
   id?: string
   dataType: $Enums.DataType
@@ -573,6 +594,7 @@ export type DataBundleCreateWithoutNetworkInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   supplierProducts?: Prisma.SupplierProductCreateNestedManyWithoutDataBundleInput
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutDataBundleInput
 }
 
 export type DataBundleUncheckedCreateWithoutNetworkInput = {
@@ -586,6 +608,7 @@ export type DataBundleUncheckedCreateWithoutNetworkInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   supplierProducts?: Prisma.SupplierProductUncheckedCreateNestedManyWithoutDataBundleInput
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutDataBundleInput
 }
 
 export type DataBundleCreateOrConnectWithoutNetworkInput = {
@@ -641,6 +664,7 @@ export type DataBundleCreateWithoutSupplierProductsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   network: Prisma.NetworkCreateNestedOneWithoutBundlesInput
+  dataPurchases?: Prisma.DataPurchaseCreateNestedManyWithoutDataBundleInput
 }
 
 export type DataBundleUncheckedCreateWithoutSupplierProductsInput = {
@@ -654,6 +678,7 @@ export type DataBundleUncheckedCreateWithoutSupplierProductsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedCreateNestedManyWithoutDataBundleInput
 }
 
 export type DataBundleCreateOrConnectWithoutSupplierProductsInput = {
@@ -683,6 +708,7 @@ export type DataBundleUpdateWithoutSupplierProductsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   network?: Prisma.NetworkUpdateOneRequiredWithoutBundlesNestedInput
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutDataBundleNestedInput
 }
 
 export type DataBundleUncheckedUpdateWithoutSupplierProductsInput = {
@@ -696,6 +722,79 @@ export type DataBundleUncheckedUpdateWithoutSupplierProductsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutDataBundleNestedInput
+}
+
+export type DataBundleCreateWithoutDataPurchasesInput = {
+  id?: string
+  dataType: $Enums.DataType
+  name: string
+  dataAmountMb: number
+  validityDays: number
+  sellingPriceKobo: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  network: Prisma.NetworkCreateNestedOneWithoutBundlesInput
+  supplierProducts?: Prisma.SupplierProductCreateNestedManyWithoutDataBundleInput
+}
+
+export type DataBundleUncheckedCreateWithoutDataPurchasesInput = {
+  id?: string
+  networkId: string
+  dataType: $Enums.DataType
+  name: string
+  dataAmountMb: number
+  validityDays: number
+  sellingPriceKobo: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supplierProducts?: Prisma.SupplierProductUncheckedCreateNestedManyWithoutDataBundleInput
+}
+
+export type DataBundleCreateOrConnectWithoutDataPurchasesInput = {
+  where: Prisma.DataBundleWhereUniqueInput
+  create: Prisma.XOR<Prisma.DataBundleCreateWithoutDataPurchasesInput, Prisma.DataBundleUncheckedCreateWithoutDataPurchasesInput>
+}
+
+export type DataBundleUpsertWithoutDataPurchasesInput = {
+  update: Prisma.XOR<Prisma.DataBundleUpdateWithoutDataPurchasesInput, Prisma.DataBundleUncheckedUpdateWithoutDataPurchasesInput>
+  create: Prisma.XOR<Prisma.DataBundleCreateWithoutDataPurchasesInput, Prisma.DataBundleUncheckedCreateWithoutDataPurchasesInput>
+  where?: Prisma.DataBundleWhereInput
+}
+
+export type DataBundleUpdateToOneWithWhereWithoutDataPurchasesInput = {
+  where?: Prisma.DataBundleWhereInput
+  data: Prisma.XOR<Prisma.DataBundleUpdateWithoutDataPurchasesInput, Prisma.DataBundleUncheckedUpdateWithoutDataPurchasesInput>
+}
+
+export type DataBundleUpdateWithoutDataPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  dataType?: Prisma.EnumDataTypeFieldUpdateOperationsInput | $Enums.DataType
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  dataAmountMb?: Prisma.IntFieldUpdateOperationsInput | number
+  validityDays?: Prisma.IntFieldUpdateOperationsInput | number
+  sellingPriceKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  network?: Prisma.NetworkUpdateOneRequiredWithoutBundlesNestedInput
+  supplierProducts?: Prisma.SupplierProductUpdateManyWithoutDataBundleNestedInput
+}
+
+export type DataBundleUncheckedUpdateWithoutDataPurchasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  networkId?: Prisma.StringFieldUpdateOperationsInput | string
+  dataType?: Prisma.EnumDataTypeFieldUpdateOperationsInput | $Enums.DataType
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  dataAmountMb?: Prisma.IntFieldUpdateOperationsInput | number
+  validityDays?: Prisma.IntFieldUpdateOperationsInput | number
+  sellingPriceKobo?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supplierProducts?: Prisma.SupplierProductUncheckedUpdateManyWithoutDataBundleNestedInput
 }
 
 export type DataBundleCreateManyNetworkInput = {
@@ -721,6 +820,7 @@ export type DataBundleUpdateWithoutNetworkInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierProducts?: Prisma.SupplierProductUpdateManyWithoutDataBundleNestedInput
+  dataPurchases?: Prisma.DataPurchaseUpdateManyWithoutDataBundleNestedInput
 }
 
 export type DataBundleUncheckedUpdateWithoutNetworkInput = {
@@ -734,6 +834,7 @@ export type DataBundleUncheckedUpdateWithoutNetworkInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supplierProducts?: Prisma.SupplierProductUncheckedUpdateManyWithoutDataBundleNestedInput
+  dataPurchases?: Prisma.DataPurchaseUncheckedUpdateManyWithoutDataBundleNestedInput
 }
 
 export type DataBundleUncheckedUpdateManyWithoutNetworkInput = {
@@ -755,10 +856,12 @@ export type DataBundleUncheckedUpdateManyWithoutNetworkInput = {
 
 export type DataBundleCountOutputType = {
   supplierProducts: number
+  dataPurchases: number
 }
 
 export type DataBundleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   supplierProducts?: boolean | DataBundleCountOutputTypeCountSupplierProductsArgs
+  dataPurchases?: boolean | DataBundleCountOutputTypeCountDataPurchasesArgs
 }
 
 /**
@@ -778,6 +881,13 @@ export type DataBundleCountOutputTypeCountSupplierProductsArgs<ExtArgs extends r
   where?: Prisma.SupplierProductWhereInput
 }
 
+/**
+ * DataBundleCountOutputType without action
+ */
+export type DataBundleCountOutputTypeCountDataPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DataPurchaseWhereInput
+}
+
 
 export type DataBundleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -792,6 +902,7 @@ export type DataBundleSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   network?: boolean | Prisma.NetworkDefaultArgs<ExtArgs>
   supplierProducts?: boolean | Prisma.DataBundle$supplierProductsArgs<ExtArgs>
+  dataPurchases?: boolean | Prisma.DataBundle$dataPurchasesArgs<ExtArgs>
   _count?: boolean | Prisma.DataBundleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dataBundle"]>
 
@@ -840,6 +951,7 @@ export type DataBundleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type DataBundleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   network?: boolean | Prisma.NetworkDefaultArgs<ExtArgs>
   supplierProducts?: boolean | Prisma.DataBundle$supplierProductsArgs<ExtArgs>
+  dataPurchases?: boolean | Prisma.DataBundle$dataPurchasesArgs<ExtArgs>
   _count?: boolean | Prisma.DataBundleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DataBundleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -854,6 +966,7 @@ export type $DataBundlePayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     network: Prisma.$NetworkPayload<ExtArgs>
     supplierProducts: Prisma.$SupplierProductPayload<ExtArgs>[]
+    dataPurchases: Prisma.$DataPurchasePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1262,6 +1375,7 @@ export interface Prisma__DataBundleClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   network<T extends Prisma.NetworkDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NetworkDefaultArgs<ExtArgs>>): Prisma.Prisma__NetworkClient<runtime.Types.Result.GetResult<Prisma.$NetworkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   supplierProducts<T extends Prisma.DataBundle$supplierProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DataBundle$supplierProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dataPurchases<T extends Prisma.DataBundle$dataPurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DataBundle$dataPurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DataPurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1723,6 +1837,30 @@ export type DataBundle$supplierProductsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.SupplierProductScalarFieldEnum | Prisma.SupplierProductScalarFieldEnum[]
+}
+
+/**
+ * DataBundle.dataPurchases
+ */
+export type DataBundle$dataPurchasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DataPurchase
+   */
+  select?: Prisma.DataPurchaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DataPurchase
+   */
+  omit?: Prisma.DataPurchaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DataPurchaseInclude<ExtArgs> | null
+  where?: Prisma.DataPurchaseWhereInput
+  orderBy?: Prisma.DataPurchaseOrderByWithRelationInput | Prisma.DataPurchaseOrderByWithRelationInput[]
+  cursor?: Prisma.DataPurchaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DataPurchaseScalarFieldEnum | Prisma.DataPurchaseScalarFieldEnum[]
 }
 
 /**

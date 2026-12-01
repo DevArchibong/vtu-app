@@ -1,3 +1,4 @@
+
 import { describe, expect, it } from "vitest";
 import request from "supertest";
 import { app } from "../src/app";
@@ -5,13 +6,20 @@ import { prisma } from "../src/lib/prisma";
 
 describe("Data catalogue routes", () => {
   describe("GET /api/networks", () => {
-    it("returns a list of networks", async () => {
+    it("returns all four supported networks", async () => {
       const response = await request(app).get("/api/networks");
 
       expect(response.status).toBe(200);
       expect(response.body).toHaveProperty("networks");
       expect(Array.isArray(response.body.networks)).toBe(true);
-      expect(response.body.networks).toHaveLength(4);
+
+      const networkCodes = response.body.networks.map(
+        (network: { code: string }) => network.code,
+      );
+
+      expect(networkCodes).toEqual(
+        expect.arrayContaining(["MTN", "AIRTEL", "GLO", "9MOBILE"]),
+      );
     });
   });
 
