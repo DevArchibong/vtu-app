@@ -18,6 +18,7 @@ import { walletRouter } from "./routes/wallet.js";
 import { createIdentityVerificationRouter } from "./routes/identityVerification.js";
 import { createVirtualAccountRouter } from "./routes/virtualAccount.js";
 import { createPaymentWebhookRouter } from "./routes/paymentWebhook.js";
+import { createDataPurchaseRouter } from "./routes/dataPurchase.js";
 
 
 export const app = express();
@@ -53,6 +54,7 @@ app.use("/api/auth/login", loginRouter);
 app.use("/api/auth/phone-verification", phoneVerificationRouter);
 app.use("/api", profileRouter);
 app.use("/api", dataCatalogueRouter);
+app.use("/api", createDataPurchaseRouter(null));
 app.use("/api", walletRouter);
 app.use("/api/identity", createIdentityVerificationRouter(null)
 );
